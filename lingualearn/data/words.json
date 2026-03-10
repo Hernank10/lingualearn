@@ -1,0 +1,42 @@
+{
+    "spanish": [
+        {"word": "manzana", "meaning": "manzana", "pronunciation": "man-sa-na"},
+        {"word": "computadora", "meaning": "computadora", "pronunciation": "com-pu-ta-do-ra"},
+        {"word": "escuela", "meaning": "escuela", "pronunciation": "es-cue-la"},
+        {"word": "biblioteca", "meaning": "biblioteca", "pronunciation": "bi-blio-te-ca"},
+        {"word": "elefante", "meaning": "elefante", "pronunciation": "e-le-fan-te"},
+        {"word": "guitarra", "meaning": "guitarra", "pronunciation": "gui-ta-rra"}
+    ],
+    "english": [
+        {"word": "apple", "meaning": "manzana", "pronunciation": "ap-pel"},
+        {"word": "computer", "meaning": "computadora", "pronunciation": "com-pu-ter"},
+        {"word": "school", "meaning": "escuela", "pronunciation": "skool"},
+        {"word": "library", "meaning": "biblioteca", "pronunciation": "li-bra-ry"},
+        {"word": "elephant", "meaning": "elefante", "pronunciation": "el-e-phant"},
+        {"word": "guitar", "meaning": "guitarra", "pronunciation": "gui-tar"}
+    ],
+    "chinese": [
+        {"word": "苹果", "meaning": "manzana", "pronunciation": "ping guo"},
+        {"word": "电脑", "meaning": "computadora", "pronunciation": "dian nao"},
+        {"word": "学校", "meaning": "escuela", "pronunciation": "xue xiao"},
+        {"word": "图书馆", "meaning": "biblioteca", "pronunciation": "tu shu guan"},
+        {"word": "大象", "meaning": "elefante", "pronunciation": "da xiang"},
+        {"word": "吉他", "meaning": "guitarra", "pronunciation": "ji ta"}
+    ],
+    "japanese": [
+        {"word": "りんご", "meaning": "manzana", "pronunciation": "ringo"},
+        {"word": "コンピューター", "meaning": "computadora", "pronunciation": "konpyu-ta-"},
+        {"word": "学校", "meaning": "escuela", "pronunciation": "gakko-"},
+        {"word": "図書館", "meaning": "biblioteca", "pronunciation": "toshokan"},
+        {"word": "象", "meaning": "elefante", "pronunciation": "zo-"},
+        {"word": "ギター", "meaning": "guitarra", "pronunciation": "gita-"}
+    ],
+    "russian": [
+        {"word": "яблоко", "meaning": "manzana", "pronunciation": "yabloko"},
+        {"word": "компьютер", "meaning": "computadora", "pronunciation": "kompyuter"},
+        {"word": "школа", "meaning": "escuela", "pronunciation": "shkola"},
+        {"word": "библиотека", "meaning": "biblioteca", "pronunciation": "biblioteka"},
+        {"word": "слон", "meaning": "elefante", "pronunciation": "slon"},
+        {"word": "гитара", "meaning": "guitarra", "pronunciation": "gitara"}
+    ]
+}

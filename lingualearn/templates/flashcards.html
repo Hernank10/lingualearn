@@ -1,0 +1,559 @@
+{% extends "base.html" %}
+
+{% block title %}Flashcards Studio - {{ language.name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .flashcard-container {
+        perspective: 1000px;
+        height: 400px;
+        margin-bottom: 2rem;
+        cursor: pointer;
+    }
+    
+    .flashcard {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        transition: transform 0.8s;
+        transform-style: preserve-3d;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .flashcard.flipped {
+        transform: rotateY(180deg);
+    }
+    
+    .flashcard-front, .flashcard-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+    }
+    
+    .flashcard-front {
+        background: linear-gradient(135deg, #4361ee, #3f37c9);
+        color: white;
+    }
+    
+    .flashcard-back {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        color: #212529;
+        transform: rotateY(180deg);
+    }
+    
+    .card-number {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(255,255,255,0.2);
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+    }
+    
+    .difficulty-badge {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+    
+    .difficulty-easy {
+        background: #4caf50;
+        color: white;
+    }
+    
+    .difficulty-medium {
+        background: #ff9800;
+        color: white;
+    }
+    
+    .difficulty-hard {
+        background: #f44336;
+        color: white;
+    }
+    
+    .category-badge {
+        margin-top: 1rem;
+        padding: 5px 15px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 20px;
+        font-size: 0.9rem;
+    }
+    
+    .progress-stats {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .study-controls {
+        background: white;
+        border-radius: 15px;
+        padding: 1rem;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .mastery-indicator {
+        width: 100%;
+        height: 10px;
+        background: #e9ecef;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+    
+    .mastery-progress {
+        height: 100%;
+        background: linear-gradient(90deg, #4caf50, #8bc34a);
+        transition: width 0.3s;
+    }
+    
+    .option-btn {
+        transition: all 0.3s;
+        border: 2px solid transparent;
+    }
+    
+    .option-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .option-btn.selected {
+        border-color: #4361ee;
+        background: #e3f2fd;
+    }
+    
+    .option-btn.correct {
+        background: #4caf50;
+        color: white;
+        border-color: #2e7d32;
+    }
+    
+    .option-btn.incorrect {
+        background: #f44336;
+        color: white;
+        border-color: #c62828;
+    }
+    
+    .study-mode-selector {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-bottom: 2rem;
+    }
+    
+    .mode-btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 25px;
+        background: #e9ecef;
+        color: #495057;
+        font-weight: 600;
+        transition: all 0.3s;
+        cursor: pointer;
+    }
+    
+    .mode-btn.active {
+        background: #4361ee;
+        color: white;
+        transform: scale(1.05);
+    }
+    
+    .mode-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    @media (max-width: 768px) {
+        .flashcard-container {
+            height: 350px;
+        }
+        
+        .flashcard-front, .flashcard-back {
+            padding: 1rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>
+            <span class="badge bg-primary me-2">{{ language.flag }}</span>
+            Flashcards Studio - {{ language.name }}
+        </h2>
+        <div>
+            <button class="btn btn-outline-primary me-2" onclick="location.reload()">
+                <i class="fas fa-redo-alt me-1"></i> Reiniciar
+            </button>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-danger">
+                <i class="fas fa-times me-1"></i> Salir
+            </a>
+        </div>
+    </div>
+    
+    <!-- Study Mode Selector -->
+    <div class="study-mode-selector">
+        <button class="mode-btn active" onclick="setStudyMode('all')">
+            <i class="fas fa-layer-group me-2"></i>Todos (100)
+        </button>
+        <button class="mode-btn" onclick="setStudyMode('new')">
+            <i class="fas fa-star me-2"></i>Nuevos
+        </button>
+        <button class="mode-btn" onclick="setStudyMode('review')">
+            <i class="fas fa-sync-alt me-2"></i>Repaso
+        </button>
+        <button class="mode-btn" onclick="setStudyMode('mastered')">
+            <i class="fas fa-check-circle me-2"></i>Dominados
+        </button>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-8">
+            <!-- Flashcard -->
+            <div class="flashcard-container" onclick="flipCard()">
+                <div class="flashcard" id="flashcard">
+                    <div class="flashcard-front">
+                        <span class="card-number" id="card-number">1/100</span>
+                        <span class="difficulty-badge" id="difficulty-badge">Fácil</span>
+                        <h3 class="mb-4" id="question-text">Cargando...</h3>
+                        <div class="category-badge" id="category">vocabulary</div>
+                        <p class="mt-4"><i class="fas fa-sync-alt me-2"></i>Haz clic para ver la respuesta</p>
+                    </div>
+                    <div class="flashcard-back">
+                        <span class="card-number">1/100</span>
+                        <h3 class="mb-4" id="answer-text"></h3>
+                        <p class="text-muted" id="explanation"></p>
+                        <div class="mt-4">
+                            <button class="btn btn-success me-2" onclick="markCorrect(event)">
+                                <i class="fas fa-check me-1"></i>Correcto
+                            </button>
+                            <button class="btn btn-danger" onclick="markIncorrect(event)">
+                                <i class="fas fa-times me-1"></i>Incorrecto
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Practice Mode (Multiple Choice) -->
+            <div id="practice-mode" style="display: none;">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4" id="practice-question"></h5>
+                        <div class="row g-3" id="practice-options">
+                            <!-- Options will be inserted here -->
+                        </div>
+                        <div class="mt-4 text-center">
+                            <button class="btn btn-primary" onclick="checkPracticeAnswer()">
+                                <i class="fas fa-check-circle me-2"></i>Verificar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Controls -->
+            <div class="study-controls text-center">
+                <div class="btn-group" role="group">
+                    <button class="btn btn-outline-primary" onclick="previousCard()">
+                        <i class="fas fa-chevron-left me-2"></i>Anterior
+                    </button>
+                    <button class="btn btn-primary" onclick="shuffleCards()">
+                        <i class="fas fa-random me-2"></i>Aleatorio
+                    </button>
+                    <button class="btn btn-outline-primary" onclick="nextCard()">
+                        Siguiente<i class="fas fa-chevron-right ms-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <!-- Progress Stats -->
+            <div class="progress-stats mb-4">
+                <h5 class="mb-3">Tu Progreso</h5>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Dominados</span>
+                        <span id="mastered-count">0</span>
+                    </div>
+                    <div class="mastery-indicator">
+                        <div class="mastery-progress" id="mastery-progress" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="row text-center">
+                    <div class="col-4">
+                        <div class="h4 mb-0" id="total-studied">0</div>
+                        <small class="text-muted">Estudiados</small>
+                    </div>
+                    <div class="col-4">
+                        <div class="h4 mb-0" id="total-correct">0</div>
+                        <small class="text-muted">Correctos</small>
+                    </div>
+                    <div class="col-4">
+                        <div class="h4 mb-0" id="accuracy">0%</div>
+                        <small class="text-muted">Precisión</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Filters -->
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">Filtros Rápidos</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-sm btn-outline-primary" onclick="filterByCategory('vocabulary')">
+                            Vocabulario
+                        </button>
+                        <button class="btn btn-sm btn-outline-primary" onclick="filterByCategory('grammar')">
+                            Gramática
+                        </button>
+                        <button class="btn btn-sm btn-outline-success" onclick="filterByDifficulty('easy')">
+                            Fácil
+                        </button>
+                        <button class="btn btn-sm btn-outline-warning" onclick="filterByDifficulty('medium')">
+                            Medio
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="filterByDifficulty('hard')">
+                            Difícil
+                        </button>
+                        <button class="btn btn-sm btn-outline-info" onclick="filterByMistakes()">
+                            Con errores
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let flashcards = [];
+let currentIndex = 0;
+let studyMode = 'all';
+let userProgress = {
+    studied: [],
+    mastered: [],
+    correct: 0,
+    total: 0,
+    history: {}
+};
+
+$(document).ready(function() {
+    loadFlashcards();
+    loadUserProgress();
+});
+
+function loadFlashcards() {
+    // Cargar los flashcards del archivo JSON
+    {% with language_code = language_code %}
+    const exercises = {{ exercises|tojson }};
+    flashcards = exercises.spanish || [];
+    {% endwith %}
+    
+    // Mezclar flashcards
+    shuffleArray(flashcards);
+    
+    updateDisplay();
+}
+
+function loadUserProgress() {
+    const saved = localStorage.getItem('flashcard_progress');
+    if (saved) {
+        userProgress = JSON.parse(saved);
+        updateStats();
+    }
+}
+
+function saveProgress() {
+    localStorage.setItem('flashcard_progress', JSON.stringify(userProgress));
+    updateStats();
+}
+
+function updateDisplay() {
+    if (flashcards.length === 0) return;
+    
+    const card = flashcards[currentIndex];
+    $('#card-number').text(`${currentIndex + 1}/${flashcards.length}`);
+    $('#question-text').text(card.question);
+    $('#answer-text').text(card.correct);
+    $('#explanation').text(card.explanation || '');
+    $('#category').text(card.category || 'general');
+    
+    // Update difficulty badge
+    const difficulty = card.difficulty || 'easy';
+    $('#difficulty-badge')
+        .removeClass('difficulty-easy difficulty-medium difficulty-hard')
+        .addClass(`difficulty-${difficulty}`)
+        .text(difficulty.charAt(0).toUpperCase() + difficulty.slice(1));
+    
+    // Reset flashcard flip
+    $('#flashcard').removeClass('flipped');
+}
+
+function flipCard() {
+    $('#flashcard').toggleClass('flipped');
+}
+
+function nextCard() {
+    if (currentIndex < flashcards.length - 1) {
+        currentIndex++;
+    } else {
+        currentIndex = 0;
+    }
+    updateDisplay();
+}
+
+function previousCard() {
+    if (currentIndex > 0) {
+        currentIndex--;
+    } else {
+        currentIndex = flashcards.length - 1;
+    }
+    updateDisplay();
+}
+
+function shuffleCards() {
+    shuffleArray(flashcards);
+    currentIndex = 0;
+    updateDisplay();
+}
+
+function markCorrect(event) {
+    event.stopPropagation();
+    const card = flashcards[currentIndex];
+    
+    userProgress.correct++;
+    userProgress.total++;
+    
+    if (!userProgress.mastered.includes(card.id)) {
+        userProgress.mastered.push(card.id);
+    }
+    
+    if (!userProgress.studied.includes(card.id)) {
+        userProgress.studied.push(card.id);
+    }
+    
+    // Update history
+    if (!userProgress.history[card.id]) {
+        userProgress.history[card.id] = { correct: 0, incorrect: 0 };
+    }
+    userProgress.history[card.id].correct++;
+    
+    saveProgress();
+    $('#flashcard').removeClass('flipped');
+    
+    // Auto advance to next card
+    setTimeout(nextCard, 500);
+}
+
+function markIncorrect(event) {
+    event.stopPropagation();
+    const card = flashcards[currentIndex];
+    
+    userProgress.total++;
+    
+    if (!userProgress.studied.includes(card.id)) {
+        userProgress.studied.push(card.id);
+    }
+    
+    // Update history
+    if (!userProgress.history[card.id]) {
+        userProgress.history[card.id] = { correct: 0, incorrect: 0 };
+    }
+    userProgress.history[card.id].incorrect++;
+    
+    saveProgress();
+    $('#flashcard').removeClass('flipped');
+    
+    // Auto advance to next card
+    setTimeout(nextCard, 500);
+}
+
+function updateStats() {
+    const masteredCount = userProgress.mastered.length;
+    const studiedCount = userProgress.studied.length;
+    const accuracy = userProgress.total > 0 
+        ? Math.round((userProgress.correct / userProgress.total) * 100) 
+        : 0;
+    
+    $('#mastered-count').text(masteredCount);
+    $('#total-studied').text(studiedCount);
+    $('#total-correct').text(userProgress.correct);
+    $('#accuracy').text(accuracy + '%');
+    
+    const progressPercent = (masteredCount / flashcards.length) * 100;
+    $('#mastery-progress').css('width', progressPercent + '%');
+}
+
+function setStudyMode(mode) {
+    studyMode = mode;
+    
+    // Update active button
+    $('.mode-btn').removeClass('active');
+    $(event.target).addClass('active');
+    
+    // Filter flashcards based on mode
+    if (mode === 'new') {
+        flashcards = flashcards.filter(c => !userProgress.studied.includes(c.id));
+    } else if (mode === 'review') {
+        flashcards = flashcards.filter(c => {
+            const history = userProgress.history[c.id];
+            return history && history.incorrect > history.correct;
+        });
+    } else if (mode === 'mastered') {
+        flashcards = flashcards.filter(c => userProgress.mastered.includes(c.id));
+    }
+    
+    currentIndex = 0;
+    updateDisplay();
+}
+
+function filterByCategory(category) {
+    flashcards = originalFlashcards.filter(c => c.category === category);
+    currentIndex = 0;
+    updateDisplay();
+}
+
+function filterByDifficulty(difficulty) {
+    flashcards = originalFlashcards.filter(c => c.difficulty === difficulty);
+    currentIndex = 0;
+    updateDisplay();
+}
+
+function filterByMistakes() {
+    flashcards = originalFlashcards.filter(c => {
+        const history = userProgress.history[c.id];
+        return history && history.incorrect > 0;
+    });
+    currentIndex = 0;
+    updateDisplay();
+}
+
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
+
+// Store original flashcards for filtering
+let originalFlashcards = [];
+</script>
+{% endblock %}

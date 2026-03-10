@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - LinguaLearn{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-white text-center py-5" style="background: linear-gradient(135deg, #4361ee, #3f37c9);">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-4">Aprende Idiomas Jugando</h1>
+        <p class="lead mb-4">Mejora tu vocabulario en diferentes idiomas con nuestros juegos educativos interactivos.</p>
+        <a href="#languages" class="btn btn-light btn-lg">Comenzar Ahora</a>
+    </div>
+</section>
+
+<!-- Languages Section -->
+<section id="languages" class="container my-5">
+    <h2 class="text-center mb-4">Elige un Idioma para Practicar</h2>
+    <div class="row">
+        {% for code, lang in languages.items() %}
+        <div class="col-md-3 col-sm-6 mb-4">
+            <div class="card language-card h-100" onclick="selectLanguage('{{ code }}')" style="cursor: pointer;">
+                <div class="language-flag" style="background-color: {{ lang.color }}; height: 8px;"></div>
+                <div class="card-body text-center">
+                    <i class="{{ lang.icon }} language-icon" style="color: {{ lang.color }}; font-size: 2.5rem;"></i>
+                    <h5 class="card-title">{{ lang.name }} {{ lang.flag }}</h5>
+                    <p class="card-text small">{{ lang.description }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Selected Language & Games -->
+<section id="selected-language" class="container my-5" style="display: none;">
+    <div class="language-selector text-center p-4 bg-light rounded-3 mb-4">
+        <h3 id="current-language"></h3>
+        <p id="language-description"></p>
+    </div>
+
+    <div id="games" class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card game-card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-horse fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Ahorcado</h5>
+                    <p class="card-text">Adivina la palabra letra por letra antes de que se complete el dibujo.</p>
+                    <button class="btn btn-primary" onclick="startGame('hangman')">Jugar</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card game-card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-search fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Sopa de Letras</h5>
+                    <p class="card-text">Encuentra palabras ocultas en una cuadrícula de letras.</p>
+                    <button class="btn btn-primary" onclick="startGame('wordsearch')">Jugar</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card game-card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-arrow-right fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Dominó de Palabras</h5>
+                    <p class="card-text">Conecta palabras según reglas ortográficas o de significado.</p>
+                    <button class="btn btn-primary" onclick="startGame('domino')">Jugar</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card game-card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-dice fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Bingo de Palabras</h5>
+                    <p class="card-text">Marca las palabras correctas en tu tarjeta de bingo.</p>
+                    <button class="btn btn-primary" onclick="startGame('bingo')">Jugar</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card game-card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-link fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Cadena de Palabras</h5>
+                    <p class="card-text">Sigue la cadena de palabras sin cometer errores.</p>
+                    <button class="btn btn-primary" onclick="startGame('wordchain')">Jugar</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card game-card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Memoria de Palabras</h5>
+                    <p class="card-text">Encuentra pares de palabras y sus significados.</p>
+                    <button class="btn btn-primary" onclick="startGame('memory')">Jugar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+let currentLanguage = null;
+
+function selectLanguage(langCode) {
+    currentLanguage = langCode;
+    
+    fetch(`/language/${langCode}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                document.getElementById('current-language').textContent = 
+                    `Idioma Seleccionado: ${data.language.name} ${data.language.flag}`;
+                document.getElementById('language-description').textContent = data.language.description;
+                document.getElementById('selected-language').style.display = 'block';
+                document.getElementById('selected-language').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+}
+
+function startGame(gameName) {
+    if (!currentLanguage) {
+        alert('Por favor, selecciona un idioma primero.');
+        return;
+    }
+    
+    window.location.href = `/game/${gameName}`;
+}
+</script>
+{% endblock %}

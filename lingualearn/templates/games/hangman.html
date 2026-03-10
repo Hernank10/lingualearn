@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block title %}Ahorcado - {{ language.name }}{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="game-area bg-white rounded-3 p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3>
+                <span class="badge bg-primary me-2">{{ language.flag }}</span>
+                Ahorcado en {{ language.name }}
+            </h3>
+            <div>
+                <button class="btn btn-outline-secondary me-2" onclick="newGame()">
+                    <i class="fas fa-redo-alt me-1"></i> Nueva Partida
+                </button>
+                <a href="{{ url_for('index') }}" class="btn btn-outline-danger">
+                    <i class="fas fa-times me-1"></i> Salir
+                </a>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4 text-center mb-4">
+                <div class="hangman-drawing bg-light p-3 rounded-3">
+                    <pre id="hangman-drawing" class="text-start" style="font-family: monospace; font-size: 1.2rem;">
+  +---+
+  |   |
+      |
+      |
+      |
+      |
+=========
+                    </pre>
+                </div>
+                <div class="mt-3">
+                    <p class="mb-1">Intentos restantes: <span id="attempts-left" class="fw-bold">6</span></p>
+                </div>
+            </div>
+            
+            <div class="col-md-8">
+                <div class="text-center mb-4">
+                    {% if language.name in ['Chino', 'Japonés', 'Ruso', 'Hebreo', 'Árabe', 'Hindi', 'Coreano'] %}
+                    <p class="text-muted mb-2">Pronunciación: <span id="pronunciation"></span></p>
+                    <p class="text-muted">Significado: <span id="meaning"></span></p>
+                    {% endif %}
+                    
+                    <div class="word-display display-3 mb-4" id="word-display">
+                        _ _ _ _ _
+                    </div>
+                    
+                    <div class="guessed-letters mb-4">
+                        <p>Letras usadas: <span id="guessed-letters"></span></p>
+                    </div>
+                    
+                    <div class="input-group mb-3 mx-auto" style="max-width: 300px;">
+                        <input type="text" class="form-control" id="letter-input" maxlength="1" 
+                               placeholder="Ingresa una letra" autocomplete="off">
+                        <button class="btn btn-primary" onclick="guessLetter()">Adivinar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let gameActive = true;
+
+$(document).ready(function() {
+    startNewGame();
+});
+
+function startNewGame() {
+    $.ajax({
+        url: '/api/hangman/start',
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({ language: '{{ language_code }}' }),
+        success: function(data) {
+            if (data.success) {
+                updateGameUI(data.game_state);
+                gameActive = true;
+            }
+        }
+    });
+}
+
+function newGame() {
+    gameActive = true;
+    startNewGame();
+}
+
+function guessLetter() {
+    if (!gameActive) {
+        alert('El juego ha terminado. Comienza una nueva partida.');
+        return;
+    }
+    
+    const letter = $('#letter-input').val();
+    if (!letter) return;
+    
+    $('#letter-input').val('');
+    
+    $.ajax({
+        url: '/api/hangman/guess',
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({ letter: letter }),
+        success: function(data) {
+            if (data.success) {
+                updateGameUI(data.game_state);
+                
+                if (data.game_state.status === 'won') {
+                    gameActive = false;
+                    setTimeout(() => {
+                        alert('¡Felicidades! Has adivinado la palabra.');
+                    }, 100);
+                } else if (data.game_state.status === 'lost') {
+                    gameActive = false;
+                    setTimeout(() => {
+                        alert(`¡Oh no! La palabra era: ${data.game_state.word}`);
+                    }, 100);
+                }
+            } else {
+                alert(data.error || 'Error al procesar la letra');
+            }
+        }
+    });
+}
+
+function updateGameUI(state) {
+    $('#word-display').text(state.display);
+    $('#guessed-letters').text(state.guessed_letters.join(', ') || 'ninguna');
+    $('#attempts-left').text(state.max_incorrect - state.incorrect_guesses);
+    
+    if (state.pronunciation) {
+        $('#pronunciation').text(state.pronunciation);
+    }
+    if (state.meaning) {
+        $('#meaning').text(state.meaning);
+    }
+    
+    updateHangmanDrawing(state.incorrect_guesses);
+}
+
+function updateHangmanDrawing(incorrectGuesses) {
+    const drawings = [
+        `
+  +---+
+  |   |
+      |
+      |
+      |
+      |
+=========`,
+        `
+  +---+
+  |   |
+  O   |
+      |
+      |
+      |
+=========`,
+        `
+  +---+
+  |   |
+  O   |
+  |   |
+      |
+      |
+=========`,
+        `
+  +---+
+  |   |
+  O   |
+ /|   |
+      |
+      |
+=========`,
+        `
+  +---+
+  |   |
+  O   |
+ /|\\  |
+      |
+      |
+=========`,
+        `
+  +---+
+  |   |
+  O   |
+ /|\\  |
+ /    |
+      |
+=========`,
+        `
+  +---+
+  |   |
+  O   |
+ /|\\  |
+ / \\  |
+      |
+=========`
+    ];
+    
+    $('#hangman-drawing').text(drawings[incorrectGuesses] || drawings[0]);
+}
+
+// Handle enter key
+$('#letter-input').keypress(function(e) {
+    if (e.which === 13) {
+        guessLetter();
+    }
+});
+</script>
+{% endblock %}

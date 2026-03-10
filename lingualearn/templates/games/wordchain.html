@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+
+{% block title %}Cadena de Palabras - {{ language.name }}{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="game-area bg-white rounded-3 p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3>
+                <span class="badge bg-primary me-2">{{ language.flag }}</span>
+                Cadena de Palabras en {{ language.name }}
+            </h3>
+            <div>
+                <button class="btn btn-outline-secondary me-2" onclick="newGame()">
+                    <i class="fas fa-redo-alt me-1"></i> Nueva Partida
+                </button>
+                <a href="{{ url_for('index') }}" class="btn btn-outline-danger">
+                    <i class="fas fa-times me-1"></i> Salir
+                </a>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="text-center mb-4">
+                    <h4>Forma una cadena de palabras</h4>
+                    <p class="text-muted">Cada nueva palabra debe comenzar con la última letra de la anterior</p>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="alert alert-primary">
+                                <strong>Puntuación:</strong>
+                                <span id="score" class="fs-4 ms-2">0</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="alert alert-info">
+                                <strong>Tiempo:</strong>
+                                <span id="timer" class="fs-4 ms-2">60</span>s
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cadena actual -->
+                <div id="word-chain" class="d-flex flex-wrap justify-content-center gap-2 mb-4 p-3 bg-light rounded-3">
+                    <!-- Las palabras de la cadena aparecerán aquí -->
+                </div>
+                
+                <!-- Última letra -->
+                <div class="text-center mb-4">
+                    <h5>La siguiente palabra debe comenzar con:</h5>
+                    <div id="next-letter" class="display-1 text-primary">_</div>
+                </div>
+                
+                <!-- Input para nueva palabra -->
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control form-control-lg" 
+                           id="new-word" placeholder="Escribe una palabra..." 
+                           autocomplete="off">
+                    <button class="btn btn-primary" onclick="addWord()" id="add-btn">
+                        <i class="fas fa-plus me-1"></i>Agregar
+                    </button>
+                </div>
+                
+                <!-- Sugerencias -->
+                <div id="suggestions" class="mt-3"></div>
+                
+                <!-- Mensaje de game over -->
+                <div id="game-over-message" class="text-center mt-4" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let gameState = {
+    chain: [],
+    score: 0,
+    timeLeft: 60,
+    gameActive: true,
+    usedWords: new Set(),
+    timer: null
+};
+
+// Lista de palabras válidas (simplificada)
+const validWords = [
+    "casa", "sol", "luna", "perro", "gato", "agua", "fuego", "tierra",
+    "aire", "rojo", "azul", "verde", "amarillo", "grande", "pequeño",
+    "alto", "bajo", "rápido", "lento", "día", "noche", "mañana", "tarde",
+    "hombre", "mujer", "niño", "niña", "padre", "madre", "hermano",
+    "hermana", "amigo", "amiga", "escuela", "coche", "moto", "avión",
+    "barco", "tren", "calle", "plaza", "parque", "playa", "montaña"
+];
+
+$(document).ready(function() {
+    newGame();
+});
+
+function newGame() {
+    // Limpiar timer anterior
+    if (gameState.timer) {
+        clearInterval(gameState.timer);
+    }
+    
+    gameState = {
+        chain: [],
+        score: 0,
+        timeLeft: 60,
+        gameActive: true,
+        usedWords: new Set(),
+        timer: null
+    };
+    
+    // Elegir primera palabra aleatoria
+    const firstWord = validWords[Math.floor(Math.random() * validWords.length)];
+    gameState.chain.push(firstWord);
+    gameState.usedWords.add(firstWord);
+    gameState.score = firstWord.length;
+    
+    updateDisplay();
+    startTimer();
+    
+    $('#game-over-message').hide();
+    $('#new-word').val('').prop('disabled', false);
+    $('#add-btn').prop('disabled', false);
+    $('#new-word').focus();
+}
+
+function startTimer() {
+    gameState.timer = setInterval(() => {
+        if (!gameState.gameActive) return;
+        
+        gameState.timeLeft--;
+        $('#timer').text(gameState.timeLeft);
+        
+        if (gameState.timeLeft <= 0) {
+            endGame(false, '¡Se acabó el tiempo!');
+        }
+    }, 1000);
+}
+
+function updateDisplay() {
+    // Actualizar cadena
+    const chainDiv = $('#word-chain');
+    chainDiv.empty();
+    
+    gameState.chain.forEach((word, index) => {
+        const wordSpan = $('<span>')
+            .addClass('badge bg-primary p-3')
+            .css('font-size', '1.2rem')
+            .text(word);
+        
+        if (index < gameState.chain.length - 1) {
+            chainDiv.append(wordSpan);
+            chainDiv.append($('<i class="fas fa-arrow-right mx-2 text-muted"></i>'));
+        } else {
+            chainDiv.append(wordSpan);
+        }
+    });
+    
+    // Actualizar última letra
+    const lastWord = gameState.chain[gameState.chain.length - 1];
+    const lastLetter = lastWord[lastWord.length - 1];
+    $('#next-letter').text(lastLetter.toUpperCase());
+    
+    // Actualizar puntuación
+    $('#score').text(gameState.score);
+}
+
+function addWord() {
+    if (!gameState.gameActive) return;
+    
+    const newWord = $('#new-word').val().toLowerCase().trim();
+    $('#new-word').val('');
+    
+    if (!newWord) {
+        showMessage('Por favor, escribe una palabra', 'warning');
+        return;
+    }
+    
+    // Validar palabra
+    if (!validWords.includes(newWord)) {
+        showMessage('Palabra no válida', 'danger');
+        return;
+    }
+    
+    if (gameState.usedWords.has(newWord)) {
+        showMessage('Ya usaste esta palabra', 'warning');
+        return;
+    }
+    
+    // Validar que comience con la última letra
+    const lastWord = gameState.chain[gameState.chain.length - 1];
+    const lastLetter = lastWord[lastWord.length - 1];
+    
+    if (newWord[0] !== lastLetter) {
+        showMessage(`La palabra debe comenzar con "${lastLetter}"`, 'danger');
+        return;
+    }
+    
+    // Agregar palabra
+    gameState.chain.push(newWord);
+    gameState.usedWords.add(newWord);
+    gameState.score += newWord.length;
+    
+    // Bonus por cadena larga
+    if (gameState.chain.length % 5 === 0) {
+        gameState.score += 10;
+        gameState.timeLeft += 10;
+        showMessage('¡Bonus! +10 puntos y +10 segundos', 'success');
+    }
+    
+    updateDisplay();
+    
+    // Actualizar progreso
+    updateProgress('wordchain', true);
+    
+    // Mostrar sugerencias
+    showSuggestions(newWord[newWord.length - 1]);
+}
+
+function showSuggestions(letter) {
+    const suggestions = validWords
+        .filter(w => w[0] === letter && !gameState.usedWords.has(w))
+        .slice(0, 5);
+    
+    const suggestionsDiv = $('#suggestions');
+    suggestionsDiv.empty();
+    
+    if (suggestions.length > 0) {
+        const suggestionBadges = suggestions.map(word => 
+            $('<span>')
+                .addClass('badge bg-light text-dark me-2 p-2')
+                .css('cursor', 'pointer')
+                .text(word)
+                .click(() => {
+                    $('#new-word').val(word);
+                })
+        );
+        
+        suggestionsDiv.append($('<span class="me-2">Sugerencias:</span>'));
+        suggestionsDiv.append(suggestionBadges);
+    }
+}
+
+function endGame(won, message) {
+    gameState.gameActive = false;
+    clearInterval(gameState.timer);
+    
+    $('#new-word').prop('disabled', true);
+    $('#add-btn').prop('disabled', true);
+    
+    const messageDiv = $('#game-over-message');
+    messageDiv.show();
+    
+    if (won) {
+        messageDiv.html(`
+            <div class="alert alert-success">
+                <i class="fas fa-trophy fa-2x mb-3"></i>
+                <h4>¡Felicidades!</h4>
+                <p>Has completado la cadena con ${gameState.score} puntos</p>
+                <button class="btn btn-success" onclick="newGame()">Jugar de Nuevo</button>
+            </div>
+        `);
+        
+        // Actualizar progreso
+        updateProgress('wordchain', true);
+    } else {
+        messageDiv.html(`
+            <div class="alert alert-warning">
+                <i class="fas fa-times-circle fa-2x mb-3"></i>
+                <h4>${message}</h4>
+                <p>Tu puntuación final: ${gameState.score}</p>
+                <button class="btn btn-primary" onclick="newGame()">Intentar de Nuevo</button>
+            </div>
+        `);
+    }
+}
+
+function showMessage(text, type) {
+    const messageDiv = $('<div>')
+        .addClass(`alert alert-${type} alert-dismissible fade show`)
+        .attr('role', 'alert')
+        .html(`
+            ${text}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `);
+    
+    $('#game-board').prepend(messageDiv);
+    
+    setTimeout(() => {
+        messageDiv.alert('close');
+    }, 2000);
+}
+
+function updateProgress(gameType, won) {
+    $.ajax({
+        url: '/api/progress/update',
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            game_type: gameType,
+            won: won
+        })
+    });
+}
+
+// Manejar tecla Enter
+$('#new-word').keypress(function(e) {
+    if (e.which === 13) {
+        addWord();
+    }
+});
+</script>
+{% endblock %}

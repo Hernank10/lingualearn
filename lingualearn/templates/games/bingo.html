@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+
+{% block title %}Bingo de Palabras - {{ language.name }}{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="game-area bg-white rounded-3 p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3>
+                <span class="badge bg-primary me-2">{{ language.flag }}</span>
+                Bingo de Palabras en {{ language.name }}
+            </h3>
+            <div>
+                <button class="btn btn-outline-secondary me-2" onclick="newGame()">
+                    <i class="fas fa-redo-alt me-1"></i> Nueva Partida
+                </button>
+                <a href="{{ url_for('index') }}" class="btn btn-outline-danger">
+                    <i class="fas fa-times me-1"></i> Salir
+                </a>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="text-center mb-4">
+                    <h4>Bingo de Vocabulario</h4>
+                    <p class="text-muted">Marca las palabras cuando escuches su significado</p>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="alert alert-primary">
+                                <strong>Palabra actual:</strong>
+                                <span id="current-word" class="fs-4 ms-2">---</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="alert alert-success">
+                                <strong>Aciertos:</strong>
+                                <span id="correct-count">0</span>/<span id="total-words">12</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tarjeta de Bingo -->
+                <div id="bingo-card" class="row g-2 mb-4">
+                    <!-- Las celdas se generarán dinámicamente -->
+                </div>
+                
+                <!-- Controles -->
+                <div class="text-center">
+                    <button class="btn btn-primary" onclick="nextWord()" id="next-btn">
+                        Siguiente Palabra
+                    </button>
+                </div>
+                
+                <!-- Mensaje de victoria -->
+                <div id="victory-message" class="text-center mt-4" style="display: none;">
+                    <div class="alert alert-success">
+                        <i class="fas fa-trophy fa-3x mb-3"></i>
+                        <h4>¡BINGO!</h4>
+                        <p>Has completado todas las palabras. ¡Felicidades!</p>
+                        <button class="btn btn-success" onclick="newGame()">Jugar de Nuevo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let gameState = {
+    words: [],
+    card: [],
+    currentWordIndex: 0,
+    correctCount: 0,
+    markedWords: [],
+    gameActive: true
+};
+
+// Lista de palabras para el bingo
+const bingoWords = [
+    { word: "manzana", meaning: "🍎 Fruta roja o verde" },
+    { word: "perro", meaning: "🐕 Animal que ladra" },
+    { word: "gato", meaning: "🐈 Animal que maúlla" },
+    { word: "casa", meaning: "🏠 Lugar donde vivimos" },
+    { word: "coche", meaning: "🚗 Vehículo con ruedas" },
+    { word: "agua", meaning: "💧 Líquido vital" },
+    { word: "sol", meaning: "☀️ Estrella que nos da luz" },
+    { word: "luna", meaning: "🌙 Satélite natural" },
+    { word: "flor", meaning: "🌸 Planta con pétalos" },
+    { word: "árbol", meaning: "🌳 Planta grande con tronco" },
+    { word: "libro", meaning: "📚 Conjunto de hojas impresas" },
+    { word: "mesa", meaning: "🪑 Mueble con patas" }
+];
+
+$(document).ready(function() {
+    newGame();
+});
+
+function newGame() {
+    gameState = {
+        words: shuffleArray([...bingoWords]),
+        card: [],
+        currentWordIndex: 0,
+        correctCount: 0,
+        markedWords: [],
+        gameActive: true
+    };
+    
+    // Seleccionar 12 palabras para la tarjeta
+    gameState.card = gameState.words.slice(0, 12);
+    gameState.totalWords = gameState.card.length;
+    
+    $('#total-words').text(gameState.totalWords);
+    $('#victory-message').hide();
+    $('#next-btn').prop('disabled', false);
+    
+    renderBingoCard();
+    nextWord();
+}
+
+function renderBingoCard() {
+    const card = $('#bingo-card');
+    card.empty();
+    
+    // Crear grid de 3x4
+    gameState.card.forEach((item, index) => {
+        const cell = $('<div>')
+            .addClass('col-4 mb-2')
+            .html(`
+                <div class="bingo-cell p-3 text-center border rounded-3" 
+                     data-index="${index}"
+                     style="cursor: pointer; transition: all 0.3s; background-color: white;">
+                    <strong>${item.word}</strong>
+                </div>
+            `);
+        
+        card.append(cell);
+    });
+    
+    // Agregar event listeners a las celdas
+    $('.bingo-cell').click(function() {
+        const index = $(this).data('index');
+        markCell(index);
+    });
+}
+
+function markCell(index) {
+    if (!gameState.gameActive) return;
+    
+    const cell = $(`.bingo-cell[data-index="${index}"]`);
+    const word = gameState.card[index].word;
+    const currentWord = gameState.card[gameState.currentWordIndex].word;
+    
+    if (word === currentWord && !gameState.markedWords.includes(index)) {
+        cell.css('background-color', '#28a745')
+            .css('color', 'white')
+            .css('border-color', '#28a745');
+        
+        gameState.markedWords.push(index);
+        gameState.correctCount++;
+        $('#correct-count').text(gameState.correctCount);
+        
+        // Actualizar progreso
+        updateProgress('bingo', true);
+        
+        // Verificar si ganó
+        if (gameState.correctCount === gameState.totalWords) {
+            endGame(true);
+        }
+        
+        // Avanzar a la siguiente palabra
+        setTimeout(() => {
+            nextWord();
+        }, 1000);
+    } else {
+        // Marcar como error temporal
+        cell.css('background-color', '#dc3545')
+            .css('color', 'white');
+        
+        setTimeout(() => {
+            cell.css('background-color', 'white')
+                .css('color', 'inherit');
+        }, 500);
+    }
+}
+
+function nextWord() {
+    if (!gameState.gameActive) return;
+    
+    // Buscar siguiente palabra no marcada
+    let nextIndex = -1;
+    for (let i = 0; i < gameState.card.length; i++) {
+        if (!gameState.markedWords.includes(i)) {
+            nextIndex = i;
+            break;
+        }
+    }
+    
+    if (nextIndex === -1) {
+        endGame(true);
+        return;
+    }
+    
+    gameState.currentWordIndex = nextIndex;
+    const currentWord = gameState.card[nextIndex];
+    
+    $('#current-word').text(currentWord.word);
+    
+    // Mostrar pista
+    showHint(currentWord.meaning);
+}
+
+function showHint(meaning) {
+    const hintDiv = $('#hint-message');
+    if (hintDiv.length) {
+        hintDiv.remove();
+    }
+    
+    const hint = $('<div>')
+        .attr('id', 'hint-message')
+        .addClass('alert alert-info mt-3')
+        .html(`<i class="fas fa-lightbulb me-2"></i>Pista: ${meaning}`);
+    
+    $('#current-word').parent().parent().after(hint);
+    
+    setTimeout(() => {
+        hint.fadeOut();
+    }, 3000);
+}
+
+function endGame(won) {
+    gameState.gameActive = false;
+    $('#next-btn').prop('disabled', true);
+    
+    if (won) {
+        $('#victory-message').show();
+        
+        // Actualizar progreso
+        updateProgress('bingo', true);
+    }
+}
+
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+function updateProgress(gameType, won) {
+    $.ajax({
+        url: '/api/progress/update',
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            game_type: gameType,
+            won: won
+        })
+    });
+}
+</script>
+
+<style>
+.bingo-cell {
+    cursor: pointer;
+    transition: all 0.3s;
+    user-select: none;
+    font-weight: 500;
+    border: 2px solid #dee2e6;
+}
+
+.bingo-cell:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-color: #4361ee;
+}
+</style>
+{% endblock %}

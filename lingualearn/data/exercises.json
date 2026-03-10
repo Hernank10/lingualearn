@@ -1,0 +1,1004 @@
+{
+  "spanish": [
+    {
+      "id": 1,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'apple' en español?",
+      "options": ["Manzana", "Naranja", "Plátano", "Uva"],
+      "correct": "Manzana",
+      "explanation": "Apple en español es 'manzana'",
+      "difficulty": "easy",
+      "category": "food"
+    },
+    {
+      "id": 2,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'dog' en español?",
+      "options": ["Gato", "Perro", "Pájaro", "Pez"],
+      "correct": "Perro",
+      "explanation": "Dog en español es 'perro'",
+      "difficulty": "easy",
+      "category": "animals"
+    },
+    {
+      "id": 3,
+      "type": "grammar",
+      "question": "Completa la frase: 'Yo _____ estudiante'",
+      "options": ["es", "soy", "estoy", "eres"],
+      "correct": "soy",
+      "explanation": "El verbo ser para primera persona es 'soy'",
+      "difficulty": "easy",
+      "category": "verbs"
+    },
+    {
+      "id": 4,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'house' en español?",
+      "options": ["Casa", "Hogar", "Edificio", "Apartamento"],
+      "correct": "Casa",
+      "explanation": "House en español es 'casa'",
+      "difficulty": "easy",
+      "category": "places"
+    },
+    {
+      "id": 5,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'water' en español?",
+      "options": ["Fuego", "Tierra", "Aire", "Agua"],
+      "correct": "Agua",
+      "explanation": "Water en español es 'agua'",
+      "difficulty": "easy",
+      "category": "nature"
+    },
+    {
+      "id": 6,
+      "type": "grammar",
+      "question": "Selecciona el artículo correcto: '_____ casa es grande'",
+      "options": ["El", "La", "Los", "Las"],
+      "correct": "La",
+      "explanation": "Casa es femenino, por eso usamos 'la'",
+      "difficulty": "easy",
+      "category": "articles"
+    },
+    {
+      "id": 7,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'cat' en español?",
+      "options": ["Perro", "Gato", "Ratón", "Conejo"],
+      "correct": "Gato",
+      "explanation": "Cat en español es 'gato'",
+      "difficulty": "easy",
+      "category": "animals"
+    },
+    {
+      "id": 8,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'car' en español?",
+      "options": ["Coche", "Moto", "Bicicleta", "Autobús"],
+      "correct": "Coche",
+      "explanation": "Car en español puede ser 'coche' o 'auto'",
+      "difficulty": "easy",
+      "category": "transport"
+    },
+    {
+      "id": 9,
+      "type": "grammar",
+      "question": "Completa: 'Ellos _____ en la escuela'",
+      "options": ["está", "están", "estoy", "estás"],
+      "correct": "están",
+      "explanation": "Para ellos (plural) usamos 'están'",
+      "difficulty": "medium",
+      "category": "verbs"
+    },
+    {
+      "id": 10,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'book' en español?",
+      "options": ["Cuaderno", "Lápiz", "Libro", "Papel"],
+      "correct": "Libro",
+      "explanation": "Book en español es 'libro'",
+      "difficulty": "easy",
+      "category": "objects"
+    },
+    {
+      "id": 11,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'sun' en español?",
+      "options": ["Luna", "Estrella", "Sol", "Cielo"],
+      "correct": "Sol",
+      "explanation": "Sun en español es 'sol'",
+      "difficulty": "easy",
+      "category": "nature"
+    },
+    {
+      "id": 12,
+      "type": "grammar",
+      "question": "Completa: 'Ayer _____ al cine'",
+      "options": ["voy", "fui", "iba", "iré"],
+      "correct": "fui",
+      "explanation": "Pretérito perfecto simple del verbo ir",
+      "difficulty": "medium",
+      "category": "verbs"
+    },
+    {
+      "id": 13,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'friend' en español?",
+      "options": ["Enemigo", "Amigo", "Conocido", "Compañero"],
+      "correct": "Amigo",
+      "explanation": "Friend en español es 'amigo'",
+      "difficulty": "easy",
+      "category": "people"
+    },
+    {
+      "id": 14,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'food' en español?",
+      "options": ["Bebida", "Comida", "Postre", "Cena"],
+      "correct": "Comida",
+      "explanation": "Food en español es 'comida'",
+      "difficulty": "easy",
+      "category": "food"
+    },
+    {
+      "id": 15,
+      "type": "grammar",
+      "question": "Selecciona la forma correcta: '_____ las 3 de la tarde'",
+      "options": ["Es", "Son", "Está", "Están"],
+      "correct": "Son",
+      "explanation": "Para decir la hora usamos 'son' (excepto para la 1: es la una)",
+      "difficulty": "medium",
+      "category": "time"
+    },
+    {
+      "id": 16,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'blue' en español?",
+      "options": ["Rojo", "Azul", "Verde", "Amarillo"],
+      "correct": "Azul",
+      "explanation": "Blue en español es 'azul'",
+      "difficulty": "easy",
+      "category": "colors"
+    },
+    {
+      "id": 17,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'tree' en español?",
+      "options": ["Flor", "Planta", "Árbol", "Hierba"],
+      "correct": "Árbol",
+      "explanation": "Tree en español es 'árbol'",
+      "difficulty": "easy",
+      "category": "nature"
+    },
+    {
+      "id": 18,
+      "type": "grammar",
+      "question": "Completa: 'Mañana _____ a Madrid'",
+      "options": ["voy", "fui", "iré", "iba"],
+      "correct": "iré",
+      "explanation": "Futuro simple del verbo ir",
+      "difficulty": "medium",
+      "category": "verbs"
+    },
+    {
+      "id": 19,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'milk' en español?",
+      "options": ["Agua", "Leche", "Jugo", "Café"],
+      "correct": "Leche",
+      "explanation": "Milk en español es 'leche'",
+      "difficulty": "easy",
+      "category": "food"
+    },
+    {
+      "id": 20,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'table' en español?",
+      "options": ["Silla", "Mesa", "Armario", "Cama"],
+      "correct": "Mesa",
+      "explanation": "Table en español es 'mesa'",
+      "difficulty": "easy",
+      "category": "objects"
+    },
+    {
+      "id": 21,
+      "type": "grammar",
+      "question": "Completa: 'Ella _____ alta y delgada'",
+      "options": ["es", "está", "tiene", "hay"],
+      "correct": "es",
+      "explanation": "Características físicas permanentes usan 'ser'",
+      "difficulty": "medium",
+      "category": "verbs"
+    },
+    {
+      "id": 22,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'red' en español?",
+      "options": ["Azul", "Verde", "Rojo", "Amarillo"],
+      "correct": "Rojo",
+      "explanation": "Red en español es 'rojo'",
+      "difficulty": "easy",
+      "category": "colors"
+    },
+    {
+      "id": 23,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'school' en español?",
+      "options": ["Universidad", "Colegio", "Escuela", "Instituto"],
+      "correct": "Escuela",
+      "explanation": "School en español es 'escuela'",
+      "difficulty": "easy",
+      "category": "places"
+    },
+    {
+      "id": 24,
+      "type": "grammar",
+      "question": "Selecciona la preposición correcta: 'Voy _____ casa'",
+      "options": ["a", "de", "en", "por"],
+      "correct": "a",
+      "explanation": "Para indicar dirección usamos 'a'",
+      "difficulty": "easy",
+      "category": "prepositions"
+    },
+    {
+      "id": 25,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'happy' en español?",
+      "options": ["Triste", "Enojado", "Feliz", "Cansado"],
+      "correct": "Feliz",
+      "explanation": "Happy en español es 'feliz'",
+      "difficulty": "easy",
+      "category": "emotions"
+    },
+    {
+      "id": 26,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'moon' en español?",
+      "options": ["Sol", "Estrella", "Luna", "Planeta"],
+      "correct": "Luna",
+      "explanation": "Moon en español es 'luna'",
+      "difficulty": "easy",
+      "category": "nature"
+    },
+    {
+      "id": 27,
+      "type": "grammar",
+      "question": "Completa: '_____ libro es interesante'",
+      "options": ["El", "La", "Los", "Las"],
+      "correct": "El",
+      "explanation": "Libro es masculino, por eso usamos 'el'",
+      "difficulty": "easy",
+      "category": "articles"
+    },
+    {
+      "id": 28,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'bread' en español?",
+      "options": ["Pan", "Queso", "Jamón", "Mantequilla"],
+      "correct": "Pan",
+      "explanation": "Bread en español es 'pan'",
+      "difficulty": "easy",
+      "category": "food"
+    },
+    {
+      "id": 29,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'door' en español?",
+      "options": ["Ventana", "Pared", "Puerta", "Suelo"],
+      "correct": "Puerta",
+      "explanation": "Door en español es 'puerta'",
+      "difficulty": "easy",
+      "category": "objects"
+    },
+    {
+      "id": 30,
+      "type": "grammar",
+      "question": "Completa: 'Nosotros _____ al parque todos los días'",
+      "options": ["vamos", "van", "voy", "vas"],
+      "correct": "vamos",
+      "explanation": "Primera persona del plural del presente",
+      "difficulty": "medium",
+      "category": "verbs"
+    },
+    {
+      "id": 31,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'green' en español?",
+      "options": ["Rojo", "Azul", "Verde", "Amarillo"],
+      "correct": "Verde",
+      "explanation": "Green en español es 'verde'",
+      "difficulty": "easy",
+      "category": "colors"
+    },
+    {
+      "id": 32,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'fish' en español?",
+      "options": ["Pájaro", "Pez", "Gato", "Perro"],
+      "correct": "Pez",
+      "explanation": "Fish en español es 'pez'",
+      "difficulty": "easy",
+      "category": "animals"
+    },
+    {
+      "id": 33,
+      "type": "grammar",
+      "question": "Selecciona el plural correcto: 'lápiz'",
+      "options": ["lápices", "lapizes", "lápizs", "lápiz"],
+      "correct": "lápices",
+      "explanation": "Las palabras terminadas en 'z' cambian a 'ces' en plural",
+      "difficulty": "medium",
+      "category": "plural"
+    },
+    {
+      "id": 34,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'computer' en español?",
+      "options": ["Teléfono", "Tableta", "Computadora", "Televisor"],
+      "correct": "Computadora",
+      "explanation": "Computer en español es 'computadora'",
+      "difficulty": "easy",
+      "category": "technology"
+    },
+    {
+      "id": 35,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'flower' en español?",
+      "options": ["Árbol", "Planta", "Flor", "Hoja"],
+      "correct": "Flor",
+      "explanation": "Flower en español es 'flor'",
+      "difficulty": "easy",
+      "category": "nature"
+    },
+    {
+      "id": 36,
+      "type": "grammar",
+      "question": "Completa: '_____ las 8 de la mañana'",
+      "options": ["Es", "Son", "Está", "Están"],
+      "correct": "Son",
+      "explanation": "Para las horas plurales usamos 'son'",
+      "difficulty": "easy",
+      "category": "time"
+    },
+    {
+      "id": 37,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'night' en español?",
+      "options": ["Día", "Tarde", "Noche", "Mañana"],
+      "correct": "Noche",
+      "explanation": "Night en español es 'noche'",
+      "difficulty": "easy",
+      "category": "time"
+    },
+    {
+      "id": 38,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'morning' en español?",
+      "options": ["Tarde", "Noche", "Mañana", "Mediodía"],
+      "correct": "Mañana",
+      "explanation": "Morning en español es 'mañana'",
+      "difficulty": "easy",
+      "category": "time"
+    },
+    {
+      "id": 39,
+      "type": "grammar",
+      "question": "Completa: 'Ella _____ en la biblioteca'",
+      "options": ["está", "es", "tiene", "hay"],
+      "correct": "está",
+      "explanation": "Ubicación temporal usa 'estar'",
+      "difficulty": "medium",
+      "category": "verbs"
+    },
+    {
+      "id": 40,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'yellow' en español?",
+      "options": ["Rojo", "Azul", "Verde", "Amarillo"],
+      "correct": "Amarillo",
+      "explanation": "Yellow en español es 'amarillo'",
+      "difficulty": "easy",
+      "category": "colors"
+    },
+    {
+      "id": 41,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'bird' en español?",
+      "options": ["Perro", "Gato", "Pájaro", "Pez"],
+      "correct": "Pájaro",
+      "explanation": "Bird en español es 'pájaro'",
+      "difficulty": "easy",
+      "category": "animals"
+    },
+    {
+      "id": 42,
+      "type": "grammar",
+      "question": "Selecciona la palabra correcta: '_____ un libro sobre la mesa'",
+      "options": ["Hay", "Está", "Es", "Tiene"],
+      "correct": "Hay",
+      "explanation": "Para indicar existencia usamos 'hay'",
+      "difficulty": "medium",
+      "category": "verbs"
+    },
+    {
+      "id": 43,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'money' en español?",
+      "options": ["Dinero", "Tarjeta", "Moneda", "Billete"],
+      "correct": "Dinero",
+      "explanation": "Money en español es 'dinero'",
+      "difficulty": "easy",
+      "category": "economy"
+    },
+    {
+      "id": 44,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'beach' en español?",
+      "options": ["Montaña", "Playa", "Río", "Lago"],
+      "correct": "Playa",
+      "explanation": "Beach en español es 'playa'",
+      "difficulty": "easy",
+      "category": "places"
+    },
+    {
+      "id": 45,
+      "type": "grammar",
+      "question": "Completa: 'A ellos les _____ el fútbol'",
+      "options": ["gusta", "gustan", "gusto", "gustas"],
+      "correct": "gusta",
+      "explanation": "Gusta se usa para singular, gustan para plural",
+      "difficulty": "medium",
+      "category": "verbs"
+    },
+    {
+      "id": 46,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'teacher' en español?",
+      "options": ["Estudiante", "Profesor", "Director", "Secretario"],
+      "correct": "Profesor",
+      "explanation": "Teacher en español es 'profesor'",
+      "difficulty": "easy",
+      "category": "people"
+    },
+    {
+      "id": 47,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'city' en español?",
+      "options": ["Pueblo", "Ciudad", "País", "Continente"],
+      "correct": "Ciudad",
+      "explanation": "City en español es 'ciudad'",
+      "difficulty": "easy",
+      "category": "places"
+    },
+    {
+      "id": 48,
+      "type": "grammar",
+      "question": "Completa: '_____ las 12 del mediodía'",
+      "options": ["Es", "Son", "Está", "Están"],
+      "correct": "Son",
+      "explanation": "Para todas las horas excepto la 1 usamos 'son'",
+      "difficulty": "easy",
+      "category": "time"
+    },
+    {
+      "id": 49,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'shirt' en español?",
+      "options": ["Pantalón", "Camisa", "Vestido", "Zapato"],
+      "correct": "Camisa",
+      "explanation": "Shirt en español es 'camisa'",
+      "difficulty": "easy",
+      "category": "clothing"
+    },
+    {
+      "id": 50,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'mother' en español?",
+      "options": ["Padre", "Hermano", "Madre", "Abuela"],
+      "correct": "Madre",
+      "explanation": "Mother en español es 'madre'",
+      "difficulty": "easy",
+      "category": "family"
+    },
+    {
+      "id": 51,
+      "type": "grammar",
+      "question": "Completa: 'Yo no _____ inglés'",
+      "options": ["hablo", "habla", "hablas", "hablan"],
+      "correct": "hablo",
+      "explanation": "Primera persona del singular del presente",
+      "difficulty": "easy",
+      "category": "verbs"
+    },
+    {
+      "id": 52,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'father' en español?",
+      "options": ["Madre", "Hermano", "Padre", "Abuelo"],
+      "correct": "Padre",
+      "explanation": "Father en español es 'padre'",
+      "difficulty": "easy",
+      "category": "family"
+    },
+    {
+      "id": 53,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'shoe' en español?",
+      "options": ["Calcetín", "Zapato", "Botas", "Sandalia"],
+      "correct": "Zapato",
+      "explanation": "Shoe en español es 'zapato'",
+      "difficulty": "easy",
+      "category": "clothing"
+    },
+    {
+      "id": 54,
+      "type": "grammar",
+      "question": "Completa: 'Ellos _____ cansados'",
+      "options": ["es", "está", "son", "están"],
+      "correct": "están",
+      "explanation": "Estado temporal usa 'estar'",
+      "difficulty": "medium",
+      "category": "verbs"
+    },
+    {
+      "id": 55,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'brother' en español?",
+      "options": ["Hermana", "Hermano", "Primo", "Tío"],
+      "correct": "Hermano",
+      "explanation": "Brother en español es 'hermano'",
+      "difficulty": "easy",
+      "category": "family"
+    },
+    {
+      "id": 56,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'sister' en español?",
+      "options": ["Hermano", "Hermana", "Prima", "Tía"],
+      "correct": "Hermana",
+      "explanation": "Sister en español es 'hermana'",
+      "difficulty": "easy",
+      "category": "family"
+    },
+    {
+      "id": 57,
+      "type": "grammar",
+      "question": "Selecciona el antónimo de 'grande'",
+      "options": ["Alto", "Pequeño", "Largo", "Ancho"],
+      "correct": "Pequeño",
+      "explanation": "El opuesto de grande es pequeño",
+      "difficulty": "easy",
+      "category": "adjectives"
+    },
+    {
+      "id": 58,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'mountain' en español?",
+      "options": ["Playa", "Río", "Montaña", "Valle"],
+      "correct": "Montaña",
+      "explanation": "Mountain en español es 'montaña'",
+      "difficulty": "easy",
+      "category": "nature"
+    },
+    {
+      "id": 59,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'river' en español?",
+      "options": ["Lago", "Mar", "Río", "Océano"],
+      "correct": "Río",
+      "explanation": "River en español es 'río'",
+      "difficulty": "easy",
+      "category": "nature"
+    },
+    {
+      "id": 60,
+      "type": "grammar",
+      "question": "Completa: 'Mañana _____ buen tiempo'",
+      "options": ["hará", "hace", "hizo", "hacía"],
+      "correct": "hará",
+      "explanation": "Futuro del verbo hacer para el clima",
+      "difficulty": "medium",
+      "category": "verbs"
+    },
+    {
+      "id": 61,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'hospital' en español?",
+      "options": ["Clínica", "Hospital", "Centro médico", "Farmacia"],
+      "correct": "Hospital",
+      "explanation": "Hospital en español es 'hospital'",
+      "difficulty": "easy",
+      "category": "places"
+    },
+    {
+      "id": 62,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'university' en español?",
+      "options": ["Colegio", "Instituto", "Universidad", "Academia"],
+      "correct": "Universidad",
+      "explanation": "University en español es 'universidad'",
+      "difficulty": "easy",
+      "category": "places"
+    },
+    {
+      "id": 63,
+      "type": "grammar",
+      "question": "Completa: 'Ayer no _____ a clase'",
+      "options": ["voy", "fui", "iba", "iré"],
+      "correct": "fui",
+      "explanation": "Pretérito perfecto simple para acciones pasadas",
+      "difficulty": "medium",
+      "category": "verbs"
+    },
+    {
+      "id": 64,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'airport' en español?",
+      "options": ["Estación", "Puerto", "Aeropuerto", "Terminal"],
+      "correct": "Aeropuerto",
+      "explanation": "Airport en español es 'aeropuerto'",
+      "difficulty": "easy",
+      "category": "places"
+    },
+    {
+      "id": 65,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'train' en español?",
+      "options": ["Autobús", "Tren", "Metro", "Taxi"],
+      "correct": "Tren",
+      "explanation": "Train en español es 'tren'",
+      "difficulty": "easy",
+      "category": "transport"
+    },
+    {
+      "id": 66,
+      "type": "grammar",
+      "question": "Completa: 'Nosotros _____ al gimnasio'",
+      "options": ["voy", "vas", "vamos", "van"],
+      "correct": "vamos",
+      "explanation": "Primera persona del plural del presente",
+      "difficulty": "easy",
+      "category": "verbs"
+    },
+    {
+      "id": 67,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'bed' en español?",
+      "options": ["Sofá", "Silla", "Mesa", "Cama"],
+      "correct": "Cama",
+      "explanation": "Bed en español es 'cama'",
+      "difficulty": "easy",
+      "category": "objects"
+    },
+    {
+      "id": 68,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'window' en español?",
+      "options": ["Puerta", "Ventana", "Pared", "Techo"],
+      "correct": "Ventana",
+      "explanation": "Window en español es 'ventana'",
+      "difficulty": "easy",
+      "category": "objects"
+    },
+    {
+      "id": 69,
+      "type": "grammar",
+      "question": "Completa: '¿Dónde _____ mis llaves?'",
+      "options": ["está", "están", "es", "son"],
+      "correct": "están",
+      "explanation": "Buscar objetos usa 'estar' en plural",
+      "difficulty": "medium",
+      "category": "verbs"
+    },
+    {
+      "id": 70,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'coffee' en español?",
+      "options": ["Té", "Café", "Leche", "Jugo"],
+      "correct": "Café",
+      "explanation": "Coffee en español es 'café'",
+      "difficulty": "easy",
+      "category": "food"
+    },
+    {
+      "id": 71,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'tea' en español?",
+      "options": ["Café", "Té", "Chocolate", "Infusión"],
+      "correct": "Té",
+      "explanation": "Tea en español es 'té'",
+      "difficulty": "easy",
+      "category": "food"
+    },
+    {
+      "id": 72,
+      "type": "grammar",
+      "question": "Completa: 'Ella _____ médico'",
+      "options": ["es", "está", "tiene", "hay"],
+      "correct": "es",
+      "explanation": "Profesiones usan el verbo 'ser'",
+      "difficulty": "easy",
+      "category": "verbs"
+    },
+    {
+      "id": 73,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'street' en español?",
+      "options": ["Plaza", "Avenida", "Calle", "Camino"],
+      "correct": "Calle",
+      "explanation": "Street en español es 'calle'",
+      "difficulty": "easy",
+      "category": "places"
+    },
+    {
+      "id": 74,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'square' en español?",
+      "options": ["Calle", "Plaza", "Parque", "Jardín"],
+      "correct": "Plaza",
+      "explanation": "Square (como lugar público) es 'plaza'",
+      "difficulty": "easy",
+      "category": "places"
+    },
+    {
+      "id": 75,
+      "type": "grammar",
+      "question": "Completa: '_____ las 7 de la tarde'",
+      "options": ["Es", "Son", "Está", "Están"],
+      "correct": "Son",
+      "explanation": "Para decir la hora usamos 'son' en plural",
+      "difficulty": "easy",
+      "category": "time"
+    },
+    {
+      "id": 76,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'sea' en español?",
+      "options": ["Río", "Lago", "Mar", "Océano"],
+      "correct": "Mar",
+      "explanation": "Sea en español es 'mar'",
+      "difficulty": "easy",
+      "category": "nature"
+    },
+    {
+      "id": 77,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'sky' en español?",
+      "options": ["Cielo", "Nube", "Aire", "Espacio"],
+      "correct": "Cielo",
+      "explanation": "Sky en español es 'cielo'",
+      "difficulty": "easy",
+      "category": "nature"
+    },
+    {
+      "id": 78,
+      "type": "grammar",
+      "question": "Completa: 'Tú _____ muy inteligente'",
+      "options": ["eres", "estás", "tienes", "hay"],
+      "correct": "eres",
+      "explanation": "Cualidades permanentes usan 'ser'",
+      "difficulty": "easy",
+      "category": "verbs"
+    },
+    {
+      "id": 79,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'heart' en español?",
+      "options": ["Pulmón", "Corazón", "Cerebro", "Estómago"],
+      "correct": "Corazón",
+      "explanation": "Heart en español es 'corazón'",
+      "difficulty": "easy",
+      "category": "body"
+    },
+    {
+      "id": 80,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'hand' en español?",
+      "options": ["Pie", "Mano", "Brazo", "Dedo"],
+      "correct": "Mano",
+      "explanation": "Hand en español es 'mano'",
+      "difficulty": "easy",
+      "category": "body"
+    },
+    {
+      "id": 81,
+      "type": "grammar",
+      "question": "Completa: '_____ una carta para ti'",
+      "options": ["Hay", "Está", "Es", "Tiene"],
+      "correct": "Hay",
+      "explanation": "Existencia indeterminada usa 'hay'",
+      "difficulty": "medium",
+      "category": "verbs"
+    },
+    {
+      "id": 82,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'head' en español?",
+      "options": ["Cuello", "Cabeza", "Cara", "Pelo"],
+      "correct": "Cabeza",
+      "explanation": "Head en español es 'cabeza'",
+      "difficulty": "easy",
+      "category": "body"
+    },
+    {
+      "id": 83,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'foot' en español?",
+      "options": ["Mano", "Brazo", "Pie", "Pierna"],
+      "correct": "Pie",
+      "explanation": "Foot en español es 'pie'",
+      "difficulty": "easy",
+      "category": "body"
+    },
+    {
+      "id": 84,
+      "type": "grammar",
+      "question": "Completa: 'Ellos _____ contentos con la noticia'",
+      "options": ["son", "están", "tienen", "hay"],
+      "correct": "están",
+      "explanation": "Emociones temporales usan 'estar'",
+      "difficulty": "medium",
+      "category": "verbs"
+    },
+    {
+      "id": 85,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'eye' en español?",
+      "options": ["Nariz", "Ojo", "Boca", "Oreja"],
+      "correct": "Ojo",
+      "explanation": "Eye en español es 'ojo'",
+      "difficulty": "easy",
+      "category": "body"
+    },
+    {
+      "id": 86,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'nose' en español?",
+      "options": ["Ojo", "Boca", "Nariz", "Oreja"],
+      "correct": "Nariz",
+      "explanation": "Nose en español es 'nariz'",
+      "difficulty": "easy",
+      "category": "body"
+    },
+    {
+      "id": 87,
+      "type": "grammar",
+      "question": "Completa: 'A mí me _____ el chocolate'",
+      "options": ["gusta", "gustan", "gusto", "gustas"],
+      "correct": "gusta",
+      "explanation": "Gusta para cosas singulares",
+      "difficulty": "medium",
+      "category": "verbs"
+    },
+    {
+      "id": 88,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'mouth' en español?",
+      "options": ["Lengua", "Diente", "Boca", "Labio"],
+      "correct": "Boca",
+      "explanation": "Mouth en español es 'boca'",
+      "difficulty": "easy",
+      "category": "body"
+    },
+    {
+      "id": 89,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'ear' en español?",
+      "options": ["Ojo", "Nariz", "Oreja", "Boca"],
+      "correct": "Oreja",
+      "explanation": "Ear en español es 'oreja'",
+      "difficulty": "easy",
+      "category": "body"
+    },
+    {
+      "id": 90,
+      "type": "grammar",
+      "question": "Completa: 'Mañana _____ a las 8'",
+      "options": ["salgo", "sales", "sale", "salimos"],
+      "correct": "salgo",
+      "explanation": "Primera persona del presente de indicativo",
+      "difficulty": "medium",
+      "category": "verbs"
+    },
+    {
+      "id": 91,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'cheese' en español?",
+      "options": ["Leche", "Queso", "Yogur", "Mantequilla"],
+      "correct": "Queso",
+      "explanation": "Cheese en español es 'queso'",
+      "difficulty": "easy",
+      "category": "food"
+    },
+    {
+      "id": 92,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'wine' en español?",
+      "options": ["Cerveza", "Vino", "Licor", "Champán"],
+      "correct": "Vino",
+      "explanation": "Wine en español es 'vino'",
+      "difficulty": "easy",
+      "category": "food"
+    },
+    {
+      "id": 93,
+      "type": "grammar",
+      "question": "Completa: 'Ella _____ en Madrid desde 2010'",
+      "options": ["vive", "vivo", "vives", "viven"],
+      "correct": "vive",
+      "explanation": "Tercera persona del singular del presente",
+      "difficulty": "easy",
+      "category": "verbs"
+    },
+    {
+      "id": 94,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'doctor' en español?",
+      "options": ["Enfermero", "Médico", "Paciente", "Farmacéutico"],
+      "correct": "Médico",
+      "explanation": "Doctor en español es 'médico'",
+      "difficulty": "easy",
+      "category": "people"
+    },
+    {
+      "id": 95,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'engineer' en español?",
+      "options": ["Arquitecto", "Ingeniero", "Técnico", "Mecánico"],
+      "correct": "Ingeniero",
+      "explanation": "Engineer en español es 'ingeniero'",
+      "difficulty": "easy",
+      "category": "people"
+    },
+    {
+      "id": 96,
+      "type": "grammar",
+      "question": "Completa: 'Nosotros _____ españoles'",
+      "options": ["somos", "estamos", "tenemos", "vamos"],
+      "correct": "somos",
+      "explanation": "Nacionalidad usa el verbo 'ser'",
+      "difficulty": "easy",
+      "category": "verbs"
+    },
+    {
+      "id": 97,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'music' en español?",
+      "options": ["Canción", "Música", "Melodía", "Ritmo"],
+      "correct": "Música",
+      "explanation": "Music en español es 'música'",
+      "difficulty": "easy",
+      "category": "art"
+    },
+    {
+      "id": 98,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'movie' en español?",
+      "options": ["Teatro", "Película", "Serie", "Documental"],
+      "correct": "Película",
+      "explanation": "Movie en español es 'película'",
+      "difficulty": "easy",
+      "category": "entertainment"
+    },
+    {
+      "id": 99,
+      "type": "grammar",
+      "question": "Completa: '¿A qué hora _____ ?'",
+      "options": ["vienes", "viene", "venimos", "vienen"],
+      "correct": "vienes",
+      "explanation": "Segunda persona del singular del presente",
+      "difficulty": "easy",
+      "category": "verbs"
+    },
+    {
+      "id": 100,
+      "type": "vocabulary",
+      "question": "¿Cómo se dice 'love' en español?",
+      "options": ["Odio", "Amor", "Cariño", "Afecto"],
+      "correct": "Amor",
+      "explanation": "Love en español es 'amor'",
+      "difficulty": "easy",
+      "category": "emotions"
+    }
+  ]
+}

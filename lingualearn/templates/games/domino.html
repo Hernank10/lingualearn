@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+
+{% block title %}Dominó de Palabras - {{ language.name }}{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="game-area bg-white rounded-3 p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3>
+                <span class="badge bg-primary me-2">{{ language.flag }}</span>
+                Dominó de Palabras en {{ language.name }}
+            </h3>
+            <div>
+                <button class="btn btn-outline-secondary me-2" onclick="newGame()">
+                    <i class="fas fa-redo-alt me-1"></i> Nueva Partida
+                </button>
+                <a href="{{ url_for('index') }}" class="btn btn-outline-danger">
+                    <i class="fas fa-times me-1"></i> Salir
+                </a>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="text-center mb-4">
+                    <h4>Conecta las palabras que coincidan</h4>
+                    <p class="text-muted">Arrastra o haz clic en las fichas para conectarlas</p>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Puntuación: <span id="score">0</span> | 
+                        Fichas restantes: <span id="remaining-tiles">8</span>
+                    </div>
+                </div>
+                
+                <!-- Área de juego -->
+                <div id="game-board" class="border rounded-3 p-4 mb-4" style="min-height: 300px;">
+                    <div id="chain-area" class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+                        <!-- Las fichas colocadas aparecerán aquí -->
+                    </div>
+                    
+                    <div id="tiles-area" class="d-flex flex-wrap justify-content-center gap-3">
+                        <!-- Las fichas disponibles aparecerán aquí -->
+                    </div>
+                </div>
+                
+                <!-- Mensaje de victoria/derrota -->
+                <div id="game-message" class="text-center" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let gameState = {
+    tiles: [],
+    placedTiles: [],
+    score: 0,
+    gameActive: true
+};
+
+// Palabras para el dominó
+const wordPairs = [
+    { left: "manzana", right: "fruta", leftLang: "manzana", rightLang: "apple" },
+    { left: "perro", right: "animal", leftLang: "perro", rightLang: "dog" },
+    { left: "casa", right: "hogar", leftLang: "casa", rightLang: "house" },
+    { left: "agua", right: "líquido", leftLang: "agua", rightLang: "water" },
+    { left: "sol", right: "estrella", leftLang: "sol", rightLang: "sun" },
+    { left: "luna", right: "satélite", leftLang: "luna", rightLang: "moon" },
+    { left: "rojo", right: "color", leftLang: "rojo", rightLang: "red" },
+    { left: "azul", right: "color", leftLang: "azul", rightLang: "blue" }
+];
+
+$(document).ready(function() {
+    newGame();
+});
+
+function newGame() {
+    gameState = {
+        tiles: [],
+        placedTiles: [],
+        score: 0,
+        gameActive: true
+    };
+    
+    // Crear fichas de dominó
+    wordPairs.forEach((pair, index) => {
+        gameState.tiles.push({
+            id: `tile-${index}-left`,
+            pairId: index,
+            text: pair.left,
+            match: pair.right,
+            placed: false,
+            side: 'left'
+        });
+        gameState.tiles.push({
+            id: `tile-${index}-right`,
+            pairId: index,
+            text: pair.right,
+            match: pair.left,
+            placed: false,
+            side: 'right'
+        });
+    });
+    
+    // Mezclar fichas
+    gameState.tiles = shuffleArray(gameState.tiles);
+    
+    updateScore();
+    renderGame();
+}
+
+function renderGame() {
+    const chainArea = $('#chain-area');
+    const tilesArea = $('#tiles-area');
+    
+    chainArea.empty();
+    tilesArea.empty();
+    
+    // Renderizar fichas colocadas
+    gameState.placedTiles.forEach((tile, index) => {
+        const tileElement = createTileElement(tile, index, true);
+        chainArea.append(tileElement);
+    });
+    
+    // Renderizar fichas disponibles
+    const availableTiles = gameState.tiles.filter(t => !t.placed);
+    availableTiles.forEach((tile, index) => {
+        const tileElement = createTileElement(tile, index, false);
+        tilesArea.append(tileElement);
+    });
+    
+    // Actualizar fichas restantes
+    $('#remaining-tiles').text(availableTiles.length);
+    
+    // Verificar si el juego terminó
+    if (availableTiles.length === 0) {
+        endGame(true);
+    }
+}
+
+function createTileElement(tile, index, isPlaced) {
+    const tileDiv = $('<div>')
+        .addClass('tile')
+        .css({
+            'width': '120px',
+            'height': '60px',
+            'border': '2px solid #4361ee',
+            'border-radius': '10px',
+            'display': 'flex',
+            'align-items': 'center',
+            'justify-content': 'center',
+            'background-color': isPlaced ? '#e3f2fd' : 'white',
+            'cursor': isPlaced ? 'default' : 'pointer',
+            'transition': 'all 0.3s',
+            'position': 'relative',
+            'box-shadow': '0 2px 5px rgba(0,0,0,0.1)'
+        })
+        .text(tile.text);
+    
+    if (!isPlaced && gameState.gameActive) {
+        tileDiv.hover(
+            function() { $(this).css('transform', 'scale(1.05)').css('box-shadow', '0 5px 15px rgba(0,0,0,0.2)'); },
+            function() { $(this).css('transform', 'scale(1)').css('box-shadow', '0 2px 5px rgba(0,0,0,0.1)'); }
+        );
+        
+        tileDiv.click(function() {
+            placeTile(tile);
+        });
+    }
+    
+    return tileDiv;
+}
+
+function placeTile(tile) {
+    if (!gameState.gameActive) return;
+    
+    // Si no hay fichas colocadas, colocar la primera
+    if (gameState.placedTiles.length === 0) {
+        tile.placed = true;
+        gameState.placedTiles.push(tile);
+        gameState.score += 5;
+        updateScore();
+        renderGame();
+        return;
+    }
+    
+    // Verificar si la ficha coincide con alguna ficha colocada
+    const lastTile = gameState.placedTiles[gameState.placedTiles.length - 1];
+    
+    if (tile.text === lastTile.match || tile.match === lastTile.text) {
+        tile.placed = true;
+        gameState.placedTiles.push(tile);
+        gameState.score += 10;
+        updateScore();
+        renderGame();
+        
+        // Actualizar progreso
+        updateProgress('domino', true);
+    } else {
+        // Error - no coincide
+        showError('Esta ficha no coincide con la última ficha colocada');
+        gameState.score = Math.max(0, gameState.score - 2);
+        updateScore();
+    }
+}
+
+function endGame(won) {
+    gameState.gameActive = false;
+    
+    const message = $('#game-message');
+    message.show();
+    
+    if (won) {
+        message.html(`
+            <div class="alert alert-success">
+                <i class="fas fa-trophy me-2"></i>
+                ¡Felicidades! Has completado el dominó. Puntuación final: ${gameState.score}
+            </div>
+        `);
+        
+        // Actualizar progreso
+        updateProgress('domino', true);
+    } else {
+        message.html(`
+            <div class="alert alert-warning">
+                <i class="fas fa-times-circle me-2"></i>
+                Juego terminado. Puntuación final: ${gameState.score}
+            </div>
+        `);
+    }
+}
+
+function updateScore() {
+    $('#score').text(gameState.score);
+}
+
+function showError(message) {
+    const errorDiv = $('<div>')
+        .addClass('alert alert-danger alert-dismissible fade show')
+        .attr('role', 'alert')
+        .html(`
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `);
+    
+    $('#game-board').prepend(errorDiv);
+    
+    setTimeout(() => {
+        errorDiv.alert('close');
+    }, 2000);
+}
+
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+function updateProgress(gameType, won) {
+    $.ajax({
+        url: '/api/progress/update',
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            game_type: gameType,
+            won: won
+        })
+    });
+}
+</script>
+
+<style>
+.tile {
+    user-select: none;
+    font-weight: 500;
+}
+
+.tile::before, .tile::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #dee2e6;
+}
+
+.tile::before {
+    left: 33.33%;
+}
+
+.tile::after {
+    right: 33.33%;
+}
+</style>
+{% endblock %}

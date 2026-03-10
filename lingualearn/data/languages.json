@@ -1,0 +1,79 @@
+{
+    "spanish": {
+        "name": "Español",
+        "flag": "🇪🇸",
+        "description": "Practica tu ortografía y vocabulario en español",
+        "color": "#ff6b6b",
+        "icon": "fas fa-globe-americas"
+    },
+    "english": {
+        "name": "Inglés",
+        "flag": "🇬🇧",
+        "description": "Mejora tu vocabulario en inglés",
+        "color": "#4cc9f0",
+        "icon": "fas fa-flag-usa"
+    },
+    "chinese": {
+        "name": "Chino",
+        "flag": "🇨🇳",
+        "description": "Aprende caracteres y pronunciación en chino",
+        "color": "#f72585",
+        "icon": "fas fa-yin-yang"
+    },
+    "japanese": {
+        "name": "Japonés",
+        "flag": "🇯🇵",
+        "description": "Practica hiragana, katakana y kanji",
+        "color": "#7209b7",
+        "icon": "fas fa-snowflake"
+    },
+    "russian": {
+        "name": "Ruso",
+        "flag": "🇷🇺",
+        "description": "Aprende el alfabeto cirílico y vocabulario ruso",
+        "color": "#e63946",
+        "icon": "fas fa-sun"
+    },
+    "hebrew": {
+        "name": "Hebreo",
+        "flag": "🇮🇱",
+        "description": "Practica la escritura y lectura en hebreo",
+        "color": "#2a9d8f",
+        "icon": "fas fa-star-of-david"
+    },
+    "arabic": {
+        "name": "Árabe",
+        "flag": "🇸🇦",
+        "description": "Aprende el alfabeto árabe y vocabulario básico",
+        "color": "#e9c46a",
+        "icon": "fas fa-star-and-crescent"
+    },
+    "hindi": {
+        "name": "Hindi",
+        "flag": "🇮🇳",
+        "description": "Practica la escritura devanagari",
+        "color": "#f4a261",
+        "icon": "fas fa-om"
+    },
+    "korean": {
+        "name": "Coreano",
+        "flag": "🇰🇷",
+        "description": "Aprende el alfabeto hangul",
+        "color": "#a7c957",
+        "icon": "fas fa-fan"
+    },
+    "indonesian": {
+        "name": "Indonesio",
+        "flag": "🇮🇩",
+        "description": "Vocabulario básico de indonesio",
+        "color": "#bc6c25",
+        "icon": "fas fa-umbrella-beach"
+    },
+    "filipino": {
+        "name": "Filipino",
+        "flag": "🇵🇭",
+        "description": "Aprende tagalo y vocabulario filipino",
+        "color": "#d62828",
+        "icon": "fas fa-pagoda"
+    }
+}

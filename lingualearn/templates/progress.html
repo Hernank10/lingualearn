@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Mi Progreso - LinguaLearn{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="text-center mb-4">Tu Progreso de Aprendizaje</h2>
+    
+    <!-- Estadísticas Generales -->
+    <div class="progress-section bg-white rounded-3 p-4 mb-4">
+        <h4 class="mb-3">Estadísticas Generales</h4>
+        <div class="row">
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-card text-center p-3 bg-light rounded-3">
+                    <div class="stat-number display-6 fw-bold text-primary">{{ progress.total_games }}</div>
+                    <div class="text-muted">Juegos Completados</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-card text-center p-3 bg-light rounded-3">
+                    <div class="stat-number display-6 fw-bold text-primary">{{ progress.correct_answers }}</div>
+                    <div class="text-muted">Respuestas Correctas</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-card text-center p-3 bg-light rounded-3">
+                    <div class="stat-number display-6 fw-bold text-primary">{{ progress.learning_streak }}</div>
+                    <div class="text-muted">Días Consecutivos</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-card text-center p-3 bg-light rounded-3">
+                    <div class="stat-number display-6 fw-bold text-primary">{{ progress.words_learned }}</div>
+                    <div class="text-muted">Palabras Aprendidas</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Progreso por Idioma -->
+    <div class="progress-section bg-white rounded-3 p-4">
+        <h4 class="mb-3">Progreso por Idioma</h4>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Idioma</th>
+                        <th>Juegos Completados</th>
+                        <th>Palabras Aprendidas</th>
+                        <th>Puntuación</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for code, lang in languages.items() %}
+                    {% set lang_progress = progress.languages.get(code, {'games_played': 0, 'words_learned': 0, 'score': 0}) %}
+                    <tr>
+                        <td>{{ lang.name }} {{ lang.flag }}</td>
+                        <td>{{ lang_progress.games_played }}</td>
+                        <td>{{ lang_progress.words_learned }}</td>
+                        <td>{{ lang_progress.score }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="text-center mt-4">
+            <button class="btn btn-danger" onclick="resetProgress()">
+                <i class="fas fa-trash-alt me-1"></i> Reiniciar Progreso
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+function resetProgress() {
+    if (confirm('¿Estás seguro de que quieres reiniciar todo tu progreso? Esta acción no se puede deshacer.')) {
+        $.ajax({
+            url: '/api/progress/reset',
+            method: 'POST',
+            success: function() {
+                location.reload();
+            }
+        });
+    }
+}
+</script>
+{% endblock %}

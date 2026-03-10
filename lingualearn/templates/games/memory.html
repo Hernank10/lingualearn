@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+
+{% block title %}Memoria de Palabras - {{ language.name }}{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="game-area bg-white rounded-3 p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3>
+                <span class="badge bg-primary me-2">{{ language.flag }}</span>
+                Memoria de Palabras en {{ language.name }}
+            </h3>
+            <div>
+                <button class="btn btn-outline-secondary me-2" onclick="newGame()">
+                    <i class="fas fa-redo-alt me-1"></i> Nueva Partida
+                </button>
+                <a href="{{ url_for('index') }}" class="btn btn-outline-danger">
+                    <i class="fas fa-times me-1"></i> Salir
+                </a>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="text-center mb-4">
+                    <h4>Encuentra los pares de palabras</h4>
+                    <p class="text-muted">Relaciona cada palabra con su significado o traducción</p>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <div class="alert alert-primary">
+                                <strong>Pares:</strong>
+                                <span id="pairs-found">0</span>/<span id="total-pairs">6</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="alert alert-info">
+                                <strong>Intentos:</strong>
+                                <span id="attempts">0</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="alert alert-success">
+                                <strong>Aciertos:</strong>
+                                <span id="matches">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tablero de memoria -->
+                <div id="memory-board" class="row g-3 mb-4">
+                    <!-- Las cartas se generarán dinámicamente -->
+                </div>
+                
+                <!-- Mensaje de victoria -->
+                <div id="victory-message" class="text-center mt-4" style="display: none;">
+                    <div class="alert alert-success">
+                        <i class="fas fa-trophy fa-3x mb-3"></i>
+                        <h4>¡Felicidades!</h4>
+                        <p>Has encontrado todos los pares en <span id="final-attempts">0</span> intentos</p>
+                        <button class="btn btn-success" onclick="newGame()">Jugar de Nuevo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let gameState = {
+    cards: [],
+    flippedCards: [],
+    matchedPairs: [],
+    attempts: 0,
+    matches: 0,
+    totalPairs: 6,
+    gameActive: true,
+    canFlip: true
+};
+
+// Pares de palabras para el juego de memoria
+const wordPairs = [
+    { word: "manzana", match: "🍎 fruta", type: "word" },
+    { word: "perro", match: "🐕 animal", type: "word" },
+    { word: "gato", match: "🐈 animal", type: "word" },
+    { word: "casa", match: "🏠 hogar", type: "word" },
+    { word: "coche", match: "🚗 vehículo", type: "word" },
+    { word: "agua", match: "💧 líquido", type: "word" },
+    { word: "rojo", match: "🔴 color", type: "word" },
+    { word: "azul", match: "🔵 color", type: "word" },
+    { word: "sol", match: "☀️ estrella", type: "word" },
+    { word: "luna", match: "🌙 satélite", type: "word" },
+    { word: "flor", match: "🌸 planta", type: "word" },
+    { word: "árbol", match: "🌳 planta", type: "word" }
+];
+
+$(document).ready(function() {
+    newGame();
+});
+
+function newGame() {
+    // Seleccionar pares aleatorios
+    const selectedPairs = shuffleArray([...wordPairs]).slice(0, gameState.totalPairs);
+    
+    // Crear cartas
+    gameState.cards = [];
+    selectedPairs.forEach((pair, index) => {
+        gameState.cards.push({
+            id: `card-${index}-a`,
+            pairId: index,
+            content: pair.word,
+            matched: false,
+            type: 'word'
+        });
+        gameState.cards.push({
+            id: `card-${index}-b`,
+            pairId: index,
+            content: pair.match,
+            matched: false,
+            type: 'match'
+        });
+    });
+    
+    // Mezclar cartas
+    gameState.cards = shuffleArray(gameState.cards);
+    
+    gameState.flippedCards = [];
+    gameState.matchedPairs = [];
+    gameState.attempts = 0;
+    gameState.matches = 0;
+    gameState.gameActive = true;
+    gameState.canFlip = true;
+    
+    updateStats();
+    renderBoard();
+    $('#victory-message').hide();
+}
+
+function renderBoard() {
+    const board = $('#memory-board');
+    board.empty();
+    
+    gameState.cards.forEach((card, index) => {
+        const isFlipped = gameState.flippedCards.includes(index) || card.matched;
+        const isMatched = card.matched;
+        
+        const cardDiv = $('<div>')
+            .addClass('col-3')
+            .html(`
+                <div class="memory-card ${isMatched ? 'matched' : ''}" 
+                     data-index="${index}"
+                     style="
+                        height: 100px;
+                        background-color: ${isFlipped ? (isMatched ? '#28a745' : 'white') : '#4361ee'};
+                        border: 2px solid ${isMatched ? '#28a745' : '#dee2e6'};
+                        border-radius: 10px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: ${gameState.gameActive && !card.matched ? 'pointer' : 'default'};
+                        color: ${isFlipped ? '#212529' : 'white'};
+                        font-weight: bold;
+                        transition: all 0.3s;
+                        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                        text-align: center;
+                        padding: 5px;
+                     ">
+                    ${isFlipped ? card.content : '?'}
+                </div>
+            `);
+        
+        board.append(cardDiv);
+    });
+    
+    // Agregar event listeners
+    $('.memory-card').click(function() {
+        const index = $(this).data('index');
+        flipCard(index);
+    });
+}
+
+function flipCard(index) {
+    if (!gameState.gameActive || !gameState.canFlip) return;
+    if (gameState.cards[index].matched) return;
+    if (gameState.flippedCards.includes(index)) return;
+    if (gameState.flippedCards.length >= 2) return;
+    
+    // Voltear carta
+    gameState.flippedCards.push(index);
+    renderBoard();
+    
+    // Si hay dos cartas volteadas, verificar si son par
+    if (gameState.flippedCards.length === 2) {
+        gameState.canFlip = false;
+        gameState.attempts++;
+        $('#attempts').text(gameState.attempts);
+        
+        const card1 = gameState.cards[gameState.flippedCards[0]];
+        const card2 = gameState.cards[gameState.flippedCards[1]];
+        
+        if (card1.pairId === card2.pairId) {
+            // Encontró un par
+            setTimeout(() => {
+                card1.matched = true;
+                card2.matched = true;
+                gameState.matchedPairs.push(card1.pairId);
+                gameState.matches++;
+                gameState.flippedCards = [];
+                gameState.canFlip = true;
+                
+                updateStats();
+                renderBoard();
+                
+                // Actualizar progreso
+                updateProgress('memory', true);
+                
+                // Verificar si ganó
+                if (gameState.matchedPairs.length === gameState.totalPairs) {
+                    endGame(true);
+                }
+            }, 500);
+        } else {
+            // No es par
+            setTimeout(() => {
+                gameState.flippedCards = [];
+                gameState.canFlip = true;
+                renderBoard();
+            }, 1000);
+        }
+    }
+}
+
+function updateStats() {
+    $('#pairs-found').text(gameState.matchedPairs.length);
+    $('#attempts').text(gameState.attempts);
+    $('#matches').text(gameState.matches);
+    $('#total-pairs').text(gameState.totalPairs);
+}
+
+function endGame(won) {
+    gameState.gameActive = false;
+    
+    $('#final-attempts').text(gameState.attempts);
+    $('#victory-message').show();
+    
+    // Actualizar progreso
+    updateProgress('memory', true);
+}
+
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+function updateProgress(gameType, won) {
+    $.ajax({
+        url: '/api/progress/update',
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            game_type: gameType,
+            won: won
+        })
+    });
+}
+</script>
+
+<style>
+.memory-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2) !important;
+}
+
+.memory-card.matched {
+    opacity: 0.8;
+    cursor: default !important;
+}
+
+.memory-card.matched:hover {
+    transform: none;
+}
+</style>
+{% endblock %}
